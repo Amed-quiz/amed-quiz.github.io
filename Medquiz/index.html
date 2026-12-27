@@ -3,22 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>الموقع القديم اتقفل</title>
+  <meta name="theme-color" content="#eef2fa">
+  <title>كودك من الموقع القديم | ZMS 56</title>
   <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f3f6fb; color: #17243b; }
-    main { box-sizing: border-box; width: min(100%, 520px); padding: 32px 24px; text-align: center; background: #fff; border: 1px solid #dce4ef; border-radius: 20px; box-shadow: 0 12px 32px rgba(18, 36, 68, .10); }
-    h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 5vw, 2rem); }
-    p { margin: 0 0 24px; line-height: 1.8; color: #52627a; }
-    a { display: inline-block; padding: 12px 22px; border-radius: 12px; color: #fff; background: #1b4c93; font-weight: 700; text-decoration: none; }
-    a:focus-visible { outline: 3px solid #82b1ff; outline-offset: 3px; }
+    :root{color-scheme:light;--navy:#11264f;--ink:#1d2a45;--muted:#7b8494;--line:#dfe4ec;--pale:#eef2fa;--code:#f0f4fc}
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    body{min-height:100vh;background:var(--pale);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+    .page{width:min(100%,396px);text-align:center}
+    .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;color:var(--navy)}
+    .brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff;font-family:Georgia,serif;font-size:19px;font-weight:700;box-shadow:0 6px 12px #12275028}
+    .brand-copy{text-align:right;line-height:1.1}
+    .brand-name{font-size:15px;font-weight:800;letter-spacing:.02em}
+    .brand-tag{font-size:10px;color:var(--muted);margin-top:4px;direction:ltr}
+    .card{background:#fff;border:1px solid #e6e8ee;border-radius:19px;padding:24px 17px 20px;box-shadow:0 12px 28px #192c4b14}
+    .pin{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:#edf3ff;color:#345784;display:grid;place-items:center}
+    .pin svg{width:22px;height:22px}
+    h1{font-size:20px;line-height:1.45;margin:0 0 6px;color:#1a2947;font-weight:800}
+    .intro{max-width:292px;margin:0 auto 17px;color:#7a8494;font-size:13px;line-height:1.8}
+    .codebox{min-height:56px;margin:0 0 12px;padding:12px 10px;border:1px dashed #cdd5e2;border-radius:13px;background:var(--code);display:flex;align-items:center;justify-content:center;color:var(--navy);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;font-weight:800;letter-spacing:.04em;direction:ltr;overflow-wrap:anywhere}
+    .button{width:100%;min-height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-size:15px;font-weight:750;text-decoration:none;cursor:pointer;transition:transform .12s ease,background .12s ease}
+    .button:active{transform:translateY(1px)}
+    .primary{border:1px solid var(--navy);background:var(--navy);color:#fff}
+    .primary:hover{background:#1a356b}
+    .secondary{margin-top:8px;border:1px solid #d9dde5;background:#fff;color:#26334d}
+    .secondary:hover{background:#f8f9fb}
+    .button svg{width:17px;height:17px;flex:none}
+    .hint{max-width:280px;margin:20px auto 0;color:#8991a0;font-size:11px;line-height:1.9}
+    .hint strong{color:#626f82;font-weight:700}
+    .footer{margin:15px 0 0;color:#8992a1;font-size:11px;direction:ltr}
+    .status{min-height:19px;margin-top:7px;color:#187347;font-size:12px;font-weight:700}
+    [hidden]{display:none!important}
+    @media(max-width:420px){body{padding:18px 14px}.card{padding:22px 16px 19px}}
   </style>
 </head>
 <body>
-  <main>
-    <h1>اللينك القديم ده اتقفل.</h1>
-    <p>ادخل الموقع الجديد بنفس الكود بتاعك.</p>
-    <a href="https://zms56.pages.dev">ادخل الموقع الجديد</a>
+  <main class="page">
+    <header class="brand" aria-label="ZMS 56">
+      <div class="brand-copy"><div class="brand-name">ZMS 56</div><div class="brand-tag">Learn Medicine Smarter</div></div>
+      <div class="brand-mark" aria-hidden="true">Z</div>
+    </header>
+    <section class="card" aria-labelledby="title">
+      <div class="pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </div>
+      <h1 id="title">كودك من الموقع القديم</h1>
+      <p class="intro" id="intro"></p>
+      <div class="codebox" id="code" dir="ltr" hidden></div>
+      <a class="button primary" id="open" href="https://zms56.pages.dev" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+        افتح الموقع الجديد بكودك
+      </a>
+      <button class="button secondary" id="copy" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <span id="copy-label">انسخ الكود</span>
+      </button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+    </section>
+    <footer class="footer">ZMS 56 — Internal Medicine &amp; Pediatrics question bank</footer>
   </main>
+  <script>
+    (function(){
+      'use strict';
+      var code = '';
+      var keys = ['zms.code', 'zms_code'];
+      for (var i = 0; i < keys.length; i++) {
+        try {
+          var value = String(localStorage.getItem(keys[i]) || '').trim().toUpperCase();
+          if (/^ZMS-[A-Z0-9]{4}-[A-Z0-9]{3}$/.test(value)) { code = value; break; }
+        } catch (e) { break; }
+      }
+      var intro = document.getElementById('intro');
+      var box = document.getElementById('code');
+      var copy = document.getElementById('copy');
+      var hint = document.getElementById('hint');
+      if (code) {
+        intro.textContent = 'الكود محفوظ على الجهاز ده من الموقع القديم، وهو حسابك. تقدر تستخدم نفس الكود على أي جهاز. تقدمك والستريك محفوظين على السيرفر، وهيرجعوا لما تدخل بنفس الكود.';
+        box.textContent = code;
+        box.hidden = false;
+        copy.hidden = false;
+        hint.innerHTML = 'لو الموقع الجديد ماخدش الكود لوحده، اضغط <strong>«عندي كود قديم»</strong> ثم <strong>«كودك وتقدمك»</strong>، والصق الكود.';
+      } else {
+        intro.textContent = 'ملقيناش كود محفوظ على الجهاز ده. لو عندك كودك القديم، فهو لسه شغال على الموقع الجديد. تقدمك والستريك محفوظين على السيرفر، وهيرجعوا لما تدخل بنفس الكود.';
+        hint.innerHTML = 'في الموقع الجديد اضغط <strong>«عندي كود قديم»</strong> ثم <strong>«كودك وتقدمك»</strong>، واكتب كودك القديم.';
+      }
+      copy.addEventListener('click', function(){
+        var status = document.getElementById('status');
+        function done(){ document.getElementById('copy-label').textContent = 'تم نسخ الكود'; status.textContent = 'تقدر تلزقه في الموقع الجديد.'; }
+        function fallback(){
+          var field = document.createElement('textarea');
+          field.value = code; field.setAttribute('readonly','');
+          field.style.position = 'fixed'; field.style.opacity = '0'; field.style.insetInlineStart = '-9999px';
+          document.body.appendChild(field); field.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          field.remove();
+          if (ok) done(); else status.textContent = 'ماقدرناش ننسخ الكود. حدده وانسخه يدويًا.';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(fallback);
+        } else fallback();
+      });
+    })();
+  </script>
 </body>
 </html>
